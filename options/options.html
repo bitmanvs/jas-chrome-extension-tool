@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>JAS - Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>JAS</h1>
+      <form id="form">
+        <div class="row">
+          <label for="width">Screenshot width</label>
+          <input type="number" id="width" min="1" step="1" />
+        </div>
+        <div class="row">
+          <label for="height">Screenshot height</label>
+          <input type="number" id="height" min="1" step="1" />
+        </div>
+        <div class="row">
+          <label for="hotkey">Custom hotkey</label>
+          <div class="hotkey">
+            <input type="text" id="hotkey" placeholder="Ctrl+Shift+Z" />
+            <button type="button" id="record">Record</button>
+          </div>
+          <small
+            >Note: The default global shortcut is set in the manifest. To change
+            the Chrome command shortcut, visit
+            <a
+              href="chrome://extensions/shortcuts"
+              target="_blank"
+              rel="noreferrer"
+              >chrome://extensions/shortcuts</a
+            >. The custom hotkey here is handled by the content script.</small
+          >
+        </div>
+        <div class="row">
+          <label for="saveFolder">Save folder (relative to Downloads)</label>
+          <input type="text" id="saveFolder" placeholder="JAS" />
+          <small
+            >Files will be saved under your default Downloads directory in this
+            subfolder. Date subfolders are created automatically.</small
+          >
+        </div>
+        <div class="actions">
+          <button type="submit" id="save">Save</button>
+          <button type="button" id="reset">Reset to defaults</button>
+        </div>
+      </form>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>
